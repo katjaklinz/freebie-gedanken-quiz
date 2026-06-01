@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was du mit deinen Gedanken verändern kannst</title>
+<style>
+  :root{
+    --pink:#FF0066;
+    --sage:#B9CFCE;
+    --black:#1A1A1A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--black);
+    background:#ffffff;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:600px;margin:0 auto;padding:32px 16px}
+  .bar{height:8px;width:100%;background:var(--sage);border-radius:999px;margin-bottom:32px;overflow:hidden}
+  .bar > span{display:block;height:8px;background:var(--pink);border-radius:999px;width:33%;transition:width .5s ease}
+  h1{font-size:24px;font-weight:700;margin-bottom:12px;line-height:1.25}
+  h2{font-size:18px;font-weight:700;margin-bottom:16px}
+  .lead{font-size:16px;margin-bottom:24px}
+  .opt{
+    display:block;width:100%;text-align:left;font-size:16px;
+    border:2px solid var(--sage);background:#fff;color:var(--black);
+    border-radius:12px;padding:13px 16px;margin-bottom:8px;cursor:pointer;
+    transition:all .15s ease;font-family:inherit;
+  }
+  .opt:hover{border-color:var(--pink)}
+  .opt.active{background:var(--pink);border-color:var(--pink);color:#fff}
+  .opt.disabled{opacity:.4;cursor:not-allowed}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:24px;gap:12px}
+  .count{font-size:14px}
+  .btn{
+    border:none;border-radius:999px;padding:13px 28px;font-size:16px;font-weight:600;
+    background:var(--pink);color:#fff;cursor:pointer;font-family:inherit;transition:opacity .15s ease;
+  }
+  .btn[disabled]{background:var(--sage);opacity:.6;cursor:not-allowed}
+  .link{background:none;border:none;font-size:14px;font-weight:500;color:var(--black);cursor:pointer;font-family:inherit;text-decoration:underline;padding:0}
+  .energy{background:var(--sage);border-radius:12px;padding:16px 20px;margin-bottom:32px;font-size:16px}
+  .block{border:2px solid var(--sage);border-radius:12px;padding:16px 20px;margin-bottom:16px}
+  .block.first{border-color:var(--pink)}
+  .block .t{font-size:16px;font-weight:600;margin-bottom:8px}
+  .block .g{font-size:14px;margin-bottom:12px}
+  .block .p{font-size:16px;font-weight:600;color:var(--pink)}
+  .give{background:#F6F9F9;border-radius:12px;padding:16px 20px;margin-bottom:12px}
+  .give .t{font-size:16px;font-weight:600;margin-bottom:4px}
+  .give .g{font-size:14px}
+  .core{background:var(--black);color:#fff;border-radius:12px;padding:20px;margin-bottom:32px;font-size:16px}
+  .cta-text{font-size:16px;margin-bottom:20px}
+  .cta{
+    display:block;text-align:center;background:var(--pink);color:#fff;text-decoration:none;
+    border-radius:999px;padding:16px 28px;font-size:16px;font-weight:600;margin-bottom:32px;
+  }
+  .section{margin-bottom:32px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar"><span id="prog"></span></div>
+
+  <div id="step1">
+    <h1>Was du mit deinen Gedanken verändern kannst</h1>
+    <p class="lead">Wähle bis zu fünf Gedanken, die dir aus deinem Alltag als Selbstständige bekannt vorkommen. In unter drei Minuten siehst du, welche dir Energie geben und welche Energie ziehen.</p>
+    <div id="list1"></div>
+    <div class="row">
+      <span class="count"><span id="cnt">0</span> von 5 gewählt</span>
+      <button class="btn" id="next1" disabled>Weiter</button>
+    </div>
+  </div>
+
+  <div id="step2" class="hidden">
+    <h1>Welchen Gedanken möchtest du als Erstes verändern</h1>
+    <p class="lead">Wähle den einen Gedanken, bei dem du heute starten willst. Er erscheint in deinem Ergebnis zuerst und am ausführlichsten.</p>
+    <div id="list2"></div>
+    <div class="row">
+      <button class="link" id="back2">Zurück</button>
+      <button class="btn" id="next2" disabled>Ergebnis ansehen</button>
+    </div>
+  </div>
+
+  <div id="step3" class="hidden">
+    <h1>Dein persönliches Energiebild</h1>
+    <div class="energy" id="energy"></div>
+    <div class="section" id="drainWrap">
+      <h2 style="color:var(--pink)">Diese Gedanken kannst du verändern</h2>
+      <div id="drainList"></div>
+    </div>
+    <div class="section" id="giveWrap">
+      <h2>Diese Gedanken geben dir bereits Energie</h2>
+      <div id="giveList"></div>
+    </div>
+    <div class="core">Du entscheidest jeden Tag neu, wie du denkst, entscheidest und handelst. Genau da fängt alles an.</div>
+    <p class="cta-text">Du hast gerade gespürt, wie stark fünf Gedanken wirken. In Mental Advantage trainierst du in sieben Tagen das System, das diese Wirkung jeden Tag zu deinen Gunsten arbeiten lässt.</p>
+    <a class="cta" id="cta" href="https://alfima.com/katjaklinz/p/verkaufsseite-1" target="_blank" rel="noopener">Mental Advantage entdecken</a>
+    <button class="link" id="restart">Noch einmal starten</button>
+  </div>
+
+</div>
+
+<script>
+  var MENTAL_ADVANTAGE_URL = "https://alfima.com/katjaklinz/p/verkaufsseite-1";
+
+  var GEDANKEN = [
+    {id:1,text:"Wie soll ich das alles schaffen",typ:"zieht",
+     gehirn:"Dieser Gedanke aktiviert dein Stresssystem und schüttet Cortisol aus. Dein Gehirn schaltet auf Alarm statt auf Lösung.",
+     positiv:"Ich entscheide, was heute zuerst zählt, und gehe einen Schritt nach dem anderen."},
+    {id:2,text:"Ich komme einfach nicht in die Umsetzung",typ:"zieht",
+     gehirn:"Dein Gehirn liest diesen Satz als Bestätigung und verstärkt genau das Muster, das du eigentlich verlassen willst.",
+     positiv:"Ich starte heute mit dem kleinsten machbaren Schritt und komme dadurch ins Tun."},
+    {id:3,text:"Ich bin nicht gut genug",typ:"zieht",
+     gehirn:"Dieser Glaubenssatz hemmt dein Belohnungssystem und macht jeden nächsten Schritt schwerer als er wirklich ist.",
+     positiv:"Ich bringe Wissen und Erfahrung mit und wachse mit jeder Aufgabe weiter."},
+    {id:4,text:"Ich muss das alles alleine schaffen",typ:"zieht",
+     gehirn:"Dein Gehirn arbeitet unter Dauerlast und verliert Energie, die du für deine wichtigen Entscheidungen brauchst.",
+     positiv:"Ich darf Unterstützung annehmen und behalte trotzdem die Führung."},
+    {id:5,text:"Eigentlich müsste ich längst weiter sein",typ:"zieht",
+     gehirn:"Der Vergleich mit einem gedachten Soll löst Druck aus und blockiert dein fokussiertes Denken.",
+     positiv:"Ich bin genau an dem Punkt, an dem mein Weg mich gerade braucht."},
+    {id:6,text:"Wenn ich Pause mache, bleibt alles liegen",typ:"zieht",
+     gehirn:"Dauerbetrieb hält dein Stresssystem aktiv und senkt die Leistung, die du dir eigentlich wünschst.",
+     positiv:"Ich gönne meinem Kopf Pausen, weil er danach schneller und fokussierter arbeitet."},
+    {id:7,text:"Ich darf keine Fehler machen",typ:"zieht",
+     gehirn:"Angst vor Fehlern engt deinen Denkraum ein und dein Gehirn vermeidet mutige Entscheidungen.",
+     positiv:"Ich darf ausprobieren und lerne mit jedem Schritt dazu."},
+    {id:8,text:"Ich habe keine Zeit für Struktur",typ:"zieht",
+     gehirn:"Ohne Struktur springt dein Gehirn zwischen Themen und verbraucht bei jedem Wechsel zusätzliche Energie.",
+     positiv:"Ich nehme mir Struktur, weil sie mir jeden Tag Zeit zurückgibt."},
+    {id:9,text:"Ich entscheide, was heute zuerst zählt",typ:"gibt",
+     gehirn:"Dieser Gedanke gibt deinem Gehirn ein Ziel und es richtet Fokus und Energie genau dorthin aus.",
+     positiv:"Ich treffe diese Entscheidung jeden Morgen bewusst und führe damit meinen Tag."},
+    {id:10,text:"Ich vertraue meinem nächsten Schritt",typ:"gibt",
+     gehirn:"Vertrauen senkt dein Stressniveau und dein Gehirn bleibt offen für Lösungen.",
+     positiv:"Ich erinnere mich an Situationen, in denen mein nächster Schritt mich weitergebracht hat."},
+    {id:11,text:"Ich arbeite fokussiert an einer Sache",typ:"gibt",
+     gehirn:"Fokus auf eine Sache spart deinem Gehirn die teuren Wechselkosten und du kommst schneller voran.",
+     positiv:"Ich schütze meinen Fokus aktiv und gebe einer Sache meine volle Energie."},
+    {id:12,text:"Ich gestalte meinen Terminplan und meine Woche selbst",typ:"gibt",
+     gehirn:"Das Gefühl von Steuerung aktiviert dein Belohnungssystem und gibt dir Energie für den nächsten Schritt.",
+     positiv:"Ich plane meine Woche bewusst und behalte dadurch die Steuerung."},
+    {id:13,text:"Jeder kleine Schritt bringt mich weiter",typ:"gibt",
+     gehirn:"Kleine Erfolge schütten Dopamin aus und dein Gehirn will den nächsten Schritt von selbst gehen.",
+     positiv:"Ich feiere kleine Schritte und nutze diesen Schwung für den nächsten."},
+    {id:14,text:"Ich darf Dinge auch wachsen lassen",typ:"gibt",
+     gehirn:"Geduld nimmt Druck heraus und dein Gehirn arbeitet ruhiger und fokussierter.",
+     positiv:"Ich gebe meinen wichtigen Themen die Zeit, die echtes Wachstum braucht."},
+    {id:15,text:"Ich behalte meinen Fokus, auch unter Druck",typ:"gibt",
+     gehirn:"Dieser Gedanke stärkt dein Selbstbild und dein Gehirn greift im Stress auf genau diese Stärke zu.",
+     positiv:"Ich erinnere mich an diese Stärke immer dann, wenn es darauf ankommt."}
+  ];
+
+  var selected = [];
+  var first = null;
+
+  var prog = document.getElementById("prog");
+  var s1 = document.getElementById("step1");
+  var s2 = document.getElementById("step2");
+  var s3 = document.getElementById("step3");
+
+  function byId(id){ return document.getElementById(id); }
+
+  var list1 = byId("list1");
+  GEDANKEN.forEach(function(g){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = g.text;
+    b.setAttribute("data-id", g.id);
+    b.addEventListener("click", function(){ toggle(g.id); });
+    list1.appendChild(b);
+  });
+
+  function toggle(id){
+    var i = selected.indexOf(id);
+    if(i > -1){ selected.splice(i,1); }
+    else if(selected.length < 5){ selected.push(id); }
+    renderStep1();
+  }
+
+  function renderStep1(){
+    var btns = list1.querySelectorAll(".opt");
+    btns.forEach(function(b){
+      var id = parseInt(b.getAttribute("data-id"),10);
+      var on = selected.indexOf(id) > -1;
+      b.classList.toggle("active", on);
+      b.classList.toggle("disabled", !on && selected.length >= 5);
+    });
+    byId("cnt").textContent = selected.length;
+    byId("next1").disabled = selected.length === 0;
+  }
+
+  byId("next1").addEventListener("click", function(){
+    first = null;
+    buildStep2();
+    show(2);
+  });
+
+  function buildStep2(){
+    var list2 = byId("list2");
+    list2.innerHTML = "";
+    selected.forEach(function(id){
+      var g = GEDANKEN.find(function(x){ return x.id === id; });
+      var b = document.createElement("button");
+      b.className = "opt";
+      b.textContent = g.text;
+      b.setAttribute("data-id", g.id);
+      b.addEventListener("click", function(){
+        first = g.id;
+        var all = list2.querySelectorAll(".opt");
+        all.forEach(function(x){
+          x.classList.toggle("active", parseInt(x.getAttribute("data-id"),10) === first);
+        });
+        byId("next2").disabled = false;
+      });
+      list2.appendChild(b);
+    });
+    byId("next2").disabled = true;
+  }
+
+  byId("back2").addEventListener("click", function(){ show(1); });
+  byId("next2").addEventListener("click", function(){ buildResult(); show(3); });
+
+  function buildResult(){
+    var chosen = selected.map(function(id){ return GEDANKEN.find(function(x){ return x.id === id; }); });
+    var drain = chosen.filter(function(g){ return g.typ === "zieht"; });
+    var give = chosen.filter(function(g){ return g.typ === "gibt"; });
+
+    var ordered = first
+      ? drain.filter(function(g){ return g.id === first; }).concat(drain.filter(function(g){ return g.id !== first; }))
+      : drain;
+
+    var z = drain.length, gg = give.length, txt;
+    if(z === 0){ txt = "Alle fünf Gedanken, die du gewählt hast, geben dir Energie. Das ist ein starkes Fundament."; }
+    else if(gg === 0){ txt = "Alle fünf Gedanken, die du gewählt hast, ziehen Energie. Genau hier liegt jetzt dein größter Hebel."; }
+    else { txt = gg + " deiner fünf Gedanken geben dir Energie, " + z + " ziehen Energie. Du siehst damit genau, wo du heute ansetzen kannst."; }
+    byId("energy").textContent = txt;
+
+    var dl = byId("drainList");
+    dl.innerHTML = "";
+    if(ordered.length === 0){ byId("drainWrap").classList.add("hidden"); }
+    else {
+      byId("drainWrap").classList.remove("hidden");
+      ordered.forEach(function(g,i){
+        var d = document.createElement("div");
+        d.className = "block" + (i === 0 ? " first" : "");
+        var t = document.createElement("div"); t.className = "t"; t.textContent = g.text;
+        var ge = document.createElement("div"); ge.className = "g"; ge.textContent = g.gehirn;
+        var p = document.createElement("div"); p.className = "p"; p.textContent = g.positiv;
+        d.appendChild(t); d.appendChild(ge); d.appendChild(p);
+        dl.appendChild(d);
+      });
+    }
+
+    var gl = byId("giveList");
+    gl.innerHTML = "";
+    if(give.length === 0){ byId("giveWrap").classList.add("hidden"); }
+    else {
+      byId("giveWrap").classList.remove("hidden");
+      give.forEach(function(g){
+        var d = document.createElement("div");
+        d.className = "give";
+        var t = document.createElement("div"); t.className = "t"; t.textContent = g.text;
+        var ge = document.createElement("div"); ge.className = "g"; ge.textContent = g.gehirn;
+        d.appendChild(t); d.appendChild(ge);
+        gl.appendChild(d);
+      });
+    }
+
+    byId("cta").setAttribute("href", MENTAL_ADVANTAGE_URL);
+  }
+
+  byId("restart").addEventListener("click", function(){
+    selected = []; first = null;
+    renderStep1();
+    show(1);
+  });
+
+  function show(step){
+    s1.classList.toggle("hidden", step !== 1);
+    s2.classList.toggle("hidden", step !== 2);
+    s3.classList.toggle("hidden", step !== 3);
+    prog.style.width = step === 1 ? "33%" : step === 2 ? "66%" : "100%";
+    window.scrollTo(0,0);
+  }
+
+  renderStep1();
+</script>
+</body>
+</html>
